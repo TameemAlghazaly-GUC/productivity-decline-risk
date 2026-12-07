@@ -66,20 +66,6 @@ Permutation importance (mean drop in test ROC-AUC): deviation from baseline 0.16
 
 Label-threshold sensitivity (`threshold_sensitivity.csv`): the model's ROC-AUC is 0.821, 0.831 and 0.847 at thresholds of 0.02, 0.05 and 0.10, against 0.762, 0.784 and 0.775 for persistence.
 
-## Leakage diagnostics (why the original results changed)
-
-The originally submitted analysis labelled each record as decline or not on the **same day**, and three of its features were built from that day's `actual_productivity`: `engagement_score` (correlation 0.99), `job_satisfaction_score` (0.95) and `planned_to_done_ratio` (0.78). `leakage_diagnostics.csv` reports these checks, all using the original nine features and a 300-tree Random Forest:
-
-| Check (same-day label) | Test n | ROC-AUC | Accuracy | Majority accuracy |
-|---|---|---|---|---|
-| D1 Original analysis replicated (team-only grouping, last 30 rows including today, random split) | 240 | 0.964 | 0.925 | 0.717 |
-| D2 Corrected target construction, random split | 215 | 0.944 | 0.893 | 0.702 |
-| D3 As D2, without the three productivity-derived features | 215 | 0.692 | 0.712 | 0.702 |
-| D4 Time split and training-only scaling | 252 | 0.938 | 0.905 | 0.690 |
-| D5 As D4, without the three productivity-derived features | 252 | 0.555 | 0.575 | 0.690 |
-
-D4 shows that splitting by time and fitting preprocessing on training data do not remove this leakage, because the label and the leaky features come from the same row. Predicting the next observation removes it.
-
 ## Result files
 
 | File | Contents |
