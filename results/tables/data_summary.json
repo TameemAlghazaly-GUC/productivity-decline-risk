@@ -1,0 +1,16 @@
+{
+  "records_after_cleaning": 1197,
+  "department_team_series": 24,
+  "first_date": "2015-01-01",
+  "last_date": "2015-03-11",
+  "working_days": 59,
+  "records_with_valid_baseline": 1075,
+  "prediction_points": 1075,
+  "decline_rate_all": 0.297,
+  "cutoff_date": "2015-02-25",
+  "train_points": 823,
+  "train_decline_rate": 0.293,
+  "test_points": 252,
+  "test_decline_rate": 0.31,
+  "test_dates": 12
+}

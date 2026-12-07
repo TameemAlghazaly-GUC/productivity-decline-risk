@@ -1,0 +1,28 @@
+version,model,cv_roc_auc_mean,cv_roc_auc_std
+V1 Original 9 features,Random Forest,0.7003513768639487,0.08573886261681234
+V1 Original 9 features,Gradient Boosting,0.6968364733078033,0.09452275641729538
+V1 Original 9 features,Logistic Regression,0.7367259857441728,0.09924576773809386
+V2 Original 9 + trend inputs,Random Forest,0.7657439031030842,0.06309416527340757
+V2 Original 9 + trend inputs,Gradient Boosting,0.7598709741869366,0.04729421329999355
+V2 Original 9 + trend inputs,Logistic Regression,0.7735128978085833,0.07433609255087013
+V3 Original 9 + trend + previous-day values of the 9,Random Forest,0.7766938669223192,0.06492023081291305
+V3 Original 9 + trend + previous-day values of the 9,Gradient Boosting,0.7413339408854246,0.03083162940252278
+V3 Original 9 + trend + previous-day values of the 9,Logistic Regression,0.7681183983147226,0.062196722200399096
+V4 Original 9 + trend + 3-day means of the 9,Random Forest,0.7527892991833387,0.07273491474469648
+V4 Original 9 + trend + 3-day means of the 9,Gradient Boosting,0.7317749869947634,0.07555627764064932
+V4 Original 9 + trend + 3-day means of the 9,Logistic Regression,0.7731011724664292,0.06688564875657635
+V5 Original 9 + trend + next-day plan,Random Forest,0.7782635580367759,0.06835227520415421
+V5 Original 9 + trend + next-day plan,Gradient Boosting,0.7666181010558497,0.06256343303219822
+V5 Original 9 + trend + next-day plan,Logistic Regression,0.798192450551198,0.09070816544881297
+V6 Revised 8 features,Random Forest,0.7287314659342479,0.11420551648761891
+V6 Revised 8 features,Gradient Boosting,0.7077614437831669,0.11744349516768175
+V6 Revised 8 features,Logistic Regression,0.689192633942785,0.07434055516696549
+V7 Revised 8 + trend inputs (FINAL),Random Forest,0.7750364760241869,0.08275528305334154
+V7 Revised 8 + trend inputs (FINAL),Gradient Boosting,0.7450243675804777,0.07407212819266465
+V7 Revised 8 + trend inputs (FINAL),Logistic Regression,0.7665383007892378,0.05930509993484346
+V8 Revised 8 + trend + next-day plan,Random Forest,0.7955879751919838,0.08683384617239466
+V8 Revised 8 + trend + next-day plan,Gradient Boosting,0.770944591204873,0.08178395009663701
+V8 Revised 8 + trend + next-day plan,Logistic Regression,0.7905786162830488,0.07903101001043657
+"V9 Extended set (original 9 + raw, history and plan variables)",Random Forest,0.7941366756142079,0.08219061545662798
+"V9 Extended set (original 9 + raw, history and plan variables)",Gradient Boosting,0.8082837487060216,0.08184619393399394
+"V9 Extended set (original 9 + raw, history and plan variables)",Logistic Regression,0.8035225909217065,0.078249732263253

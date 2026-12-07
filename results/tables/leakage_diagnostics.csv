@@ -1,0 +1,6 @@
+check,test_n,roc_auc,accuracy,majority_accuracy
+"D1 Original analysis replicated (team-only, 30 rows incl. today, random split)",240,0.9637482900136799,0.925,0.7166666666666667
+"D2 Corrected target construction, same-day label, random split",215,0.943553394039735,0.8930232558139535,0.7023255813953488
+D3 As D2 without the 3 productivity-derived features,215,0.6920012417218543,0.7116279069767442,0.7023255813953488
+D4 Same-day label with time split and training-only scaling,252,0.9384762746831713,0.9047619047619048,0.6904761904761905
+D5 As D4 without the 3 productivity-derived features,252,0.5545240200412614,0.5753968253968254,0.6904761904761905
