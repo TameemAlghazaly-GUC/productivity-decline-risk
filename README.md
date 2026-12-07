@@ -25,6 +25,7 @@ python run_all.py          # about 2 minutes; writes results/tables, results/fig
 | `FEATURES.md` | Exact formula, source columns and scope of every feature, with the original formulas and why each was revised |
 | `results/tables/` | All result tables (CSV/JSON), listed below |
 | `results/figures/` | Permutation-importance chart |
+| `chatbot/` | Decision-support prototype (FastAPI backend + React interface) built on the final model; see `chatbot/README.md` |
 
 ## Method summary
 
@@ -90,6 +91,10 @@ D4 shows that splitting by time and fitting preprocessing on training data do no
 | `threshold_sensitivity.csv` | Final setup with decline thresholds of 0.02, 0.05 and 0.10 |
 | `leakage_diagnostics.csv` | Checks D1–D5 above |
 | `original_features_correlation.csv` | Correlation of each original feature with `actual_productivity` |
+
+## Chatbot prototype
+
+`chatbot/` contains the decision-support prototype described in the paper, connected to the final model. It evaluates production teams from a CSV of recent daily records, flags teams at risk of a decline at their next working day, and proposes predefined actions for the manager to review. It uses no language model: focus areas and actions come from fixed, documented rules (`chatbot/README.md`). Screenshots of each step are in `chatbot/screenshots/`.
 
 ## Data source and licence
 
