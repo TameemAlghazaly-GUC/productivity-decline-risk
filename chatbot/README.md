@@ -65,6 +65,3 @@ Taken from the running prototype with `sample_data/team_records_demo.csv`. The e
 | `screenshots/fig14_email_notification_manager.png` | Notifications received, with the manager's review email |
 | `screenshots/fig15_email_notification_team_lead.png` | Notification sent to the team lead |
 
-## Limitations
-
-The prototype has not been evaluated with users, and the effectiveness of the predefined actions has not been tested. The rules and actions are design choices informed by the interviews and the feature definitions, not validated interventions.
