@@ -75,8 +75,6 @@ Label-threshold sensitivity (`threshold_sensitivity.csv`): the model's ROC-AUC i
 | `model_selection_cv.csv` | Forward-chaining CV ROC-AUC for each candidate model (training data only) |
 | `permutation_importance_final.csv` | Permutation importance for the final model |
 | `threshold_sensitivity.csv` | Final setup with decline thresholds of 0.02, 0.05 and 0.10 |
-| `leakage_diagnostics.csv` | Checks D1–D5 above |
-| `original_features_correlation.csv` | Correlation of each original feature with `actual_productivity` |
 
 ## Chatbot prototype
 

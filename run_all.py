@@ -4,10 +4,8 @@ warnings.filterwarnings('ignore')
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src'))
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.inspection import permutation_importance
-from sklearn.metrics import roc_auc_score, average_precision_score, accuracy_score
+from sklearn.metrics import roc_auc_score, average_precision_score
 import pipeline as P
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -85,45 +83,6 @@ for t in [0.02, 0.05, 0.10]:
                      model_pr_auc=average_precision_score(te2.y, s2), persistence_roc_auc=roc_auc_score(te2.y, pe),
                      persistence_pr_auc=average_precision_score(te2.y, pe)))
 pd.DataFrame(sens).to_csv(T('threshold_sensitivity.csv'), index=False)
-
-# ---------------------------------------------------------------- leakage diagnostics (same-day label)
-def rf_default():
-    return RandomForestClassifier(n_estimators=300, random_state=P.SEED)
-
-diag = []
-# D1: exact replication of the originally submitted analysis
-o = pd.read_csv(os.path.join(ROOT, 'data', 'garments_worker_productivity.csv'))   # raw file order, as in the original notebook
-o['department'] = o['department'].str.strip().str.lower().replace({'sweing': 'sewing'})
-o['date'] = pd.to_datetime(o['date'], format='mixed'); o = o.drop_duplicates()
-numc =['targeted_productivity', 'actual_productivity', 'smv', 'wip', 'over_time', 'incentive', 'idle_time',
-        'idle_men', 'no_of_style_change', 'no_of_workers']
-o[numc] = o[numc].fillna(o[numc].median()); o = o.sort_values(['team', 'date']).reset_index(drop=True)
-o = P.add_original_features(o, P.fit_minmax(o, P.ORIG_MM))
-ra = o.groupby('team')['actual_productivity'].transform(lambda x: x.rolling(30, min_periods=5).mean())
-o['y'] = ((o.actual_productivity - ra).fillna(0) < -0.05).astype(int)
-def random_split_eval(data, feats, label):
-    a, b, c, d = train_test_split(data[feats], data.y, test_size=0.2, random_state=P.SEED, stratify=data.y)
-    s = rf_default().fit(a, c).predict_proba(b)[:, 1]
-    diag.append(dict(check=label, test_n=len(d), roc_auc=roc_auc_score(d, s), accuracy=accuracy_score(d, s >= .5),
-                     majority_accuracy=1 - d.mean()))
-random_split_eval(o, P.ORIGINAL_9, 'D1 Original analysis replicated (team-only, 30 rows incl. today, random split)')
-# D2/D3: corrected target construction, still same-day label, random split
-sd = P.add_original_features(df[df.decline.notna()].copy(), P.fit_minmax(df, P.ORIG_MM)); sd['y'] = sd.decline.astype(int)
-LEAKY = ['planned_to_done_ratio', 'engagement_score', 'job_satisfaction_score']
-random_split_eval(sd, P.ORIGINAL_9, 'D2 Corrected target construction, same-day label, random split')
-random_split_eval(sd, [c for c in P.ORIGINAL_9 if c not in LEAKY], 'D3 As D2 without the 3 productivity-derived features')
-# D4/D5: time split + training-only scaling, same-day label
-st = P.fit_minmax(df[df.date <= CUT], P.ORIG_MM)
-sdt = P.add_original_features(df[df.decline.notna()].copy(), st); sdt['y'] = sdt.decline.astype(int)
-tr_, te_ = sdt[sdt.date <= CUT], sdt[sdt.date > CUT]
-for feats, label in [(P.ORIGINAL_9, 'D4 Same-day label with time split and training-only scaling'),
-                     ([c for c in P.ORIGINAL_9 if c not in LEAKY], 'D5 As D4 without the 3 productivity-derived features')]:
-    s = rf_default().fit(tr_[feats], tr_.y).predict_proba(te_[feats])[:, 1]
-    diag.append(dict(check=label, test_n=len(te_), roc_auc=roc_auc_score(te_.y, s), accuracy=accuracy_score(te_.y, s >= .5),
-                     majority_accuracy=1 - te_.y.mean()))
-pd.DataFrame(diag).to_csv(T('leakage_diagnostics.csv'), index=False)
-corr = df[df.decline.notna()].pipe(P.add_original_features, P.fit_minmax(df, P.ORIG_MM))[P.ORIGINAL_9 + ['actual_productivity']].corr()['actual_productivity'].drop('actual_productivity')
-corr.rename('correlation_with_actual_productivity').to_csv(T('original_features_correlation.csv'))
 
 # ---------------------------------------------------------------- figures
 from matplotlib.patches import Patch

@@ -35,14 +35,14 @@ Composite indices use equal weights because no source supports specific weights.
 
 | Original feature | Formula | Revised as | Reason for the revision |
 |---|---|---|---|
-| `planned_to_done_ratio` | actual / target, clipped to [0, 2] | `planned_to_done` (unchanged) | Leaky only with a same-day label; valid for next-day prediction |
+| `planned_to_done_ratio` | actual / target, clipped to [0, 2] | `planned_to_done` (unchanged) | – |
 | `absenteeism_rate` | `idle_time` / (`smv` × `no_of_workers`), clipped to [0, 1] | `headcount_shortfall` | Idle time measures stoppage, not absence; SMV × workers is not scheduled time; constant in 98.5% of records |
 | `output_quality_rate` | 1 − norm(`idle_time`) | Removed | The dataset has no quality data; duplicates idle time (constant in 98.3% of records) |
 | `employee_utilization_rate` | (available − `idle_time`) / available | `utilization` | Ignored how many workers were idle |
 | `active_work_time_hours` | (available − `idle_time`) / 60 / `no_of_workers` | `active_hours_per_worker` | Same correction as utilization |
 | `task_switching_frequency` | norm(`no_of_style_change`) | `task_switching` (unchanged) | – |
-| `engagement_score` | 0.5 · norm(`actual_productivity`) + 0.3 · (1 − norm(`idle_time`)) + 0.2 · norm(`incentive`) | `incentive_idle_index` | Contained actual productivity (correlation 0.99, the main source of leakage); weights unsupported |
+| `engagement_score` | 0.5 · norm(`actual_productivity`) + 0.3 · (1 − norm(`idle_time`)) + 0.2 · norm(`incentive`) | `incentive_idle_index` | Contained `actual_productivity`, the column that defines the target; weights unsupported |
 | `burnout_score` | 0.5 · norm(`over_time`) + 0.3 · norm(`idle_time`) + 0.2 · norm(`no_of_style_change`) | `workload_index` | Idle time is not fatigue; total overtime mostly reflects team size; weights unsupported |
-| `job_satisfaction_score` | 0.4 · norm(`actual_productivity`) + 0.3 · norm(`incentive`) + 0.2 · (1 − norm(`idle_time`)) + 0.1 · (1 − norm(`no_of_style_change`)) | `working_conditions_index` | Contained actual productivity (correlation 0.95); weights unsupported |
+| `job_satisfaction_score` | 0.4 · norm(`actual_productivity`) + 0.3 · norm(`incentive`) + 0.2 · (1 − norm(`idle_time`)) + 0.1 · (1 − norm(`no_of_style_change`)) | `working_conditions_index` | Contained `actual_productivity`, the column that defines the target; weights unsupported |
 
-In the original analysis, norm() was fitted on the full dataset before the train/test split. In this repository it is fitted on training-period data only, for both the original and the revised features.
+In the original analysis, norm() was fitted on the full dataset before the train/test split. In this repository it is fitted on training-period data only.

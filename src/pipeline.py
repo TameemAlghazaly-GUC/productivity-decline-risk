@@ -83,33 +83,6 @@ def _mm(x, st):
     return (x - lo) / (hi - lo) if hi > lo else x * 0.0
 
 
-ORIG_MM = ['idle_time', 'no_of_style_change', 'actual_productivity', 'incentive', 'over_time']
-ORIGINAL_9 = ['planned_to_done_ratio', 'absenteeism_rate', 'output_quality_rate', 'employee_utilization_rate',
-              'engagement_score', 'active_work_time_hours', 'task_switching_frequency', 'burnout_score',
-              'job_satisfaction_score']
-
-
-def add_original_features(d, st):
-    """The nine features exactly as in the originally submitted analysis (used only for the leakage checks)."""
-    d = d.copy()
-    d['planned_to_done_ratio'] = (d.actual_productivity / d.targeted_productivity).clip(0, 2)
-    d['absenteeism_rate'] = (d.idle_time / (d.smv * d.no_of_workers)).clip(0, 1)
-    ni = _mm(d.idle_time, st['idle_time']).clip(0, 1)
-    d['output_quality_rate'] = (1 - ni).clip(0, 1)
-    avail = 480 * d.no_of_workers + d.over_time
-    prod_t = avail - d.idle_time
-    d['employee_utilization_rate'] = (prod_t / avail).clip(0, 1)
-    d['active_work_time_hours'] = prod_t / 60 / d.no_of_workers
-    tsf = _mm(d.no_of_style_change, st['no_of_style_change']).clip(0, 1)
-    d['task_switching_frequency'] = tsf
-    npd = _mm(d.actual_productivity, st['actual_productivity'])
-    ninc = _mm(d.incentive, st['incentive'])
-    d['engagement_score'] = 0.5 * npd + 0.3 * (1 - ni) + 0.2 * ninc
-    d['burnout_score'] = 0.5 * _mm(d.over_time, st['over_time']) + 0.3 * ni + 0.2 * tsf
-    d['job_satisfaction_score'] = 0.4 * npd + 0.3 * ninc + 0.2 * (1 - ni) + 0.1 * (1 - tsf)
-    return d
-
-
 REV_MM = ['idle_pm', 'ot_pw', 'inc_pw', 'no_of_style_change']
 REVISED_8 = ['planned_to_done', 'headcount_shortfall', 'utilization', 'active_hours_per_worker',
              'task_switching', 'incentive_idle_index', 'workload_index', 'working_conditions_index']
